@@ -1,0 +1,17 @@
+{
+  "name": "csa-australia",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Cyber Security Agency Australia website",
+  "scripts": {
+    "test": "node --test tests/test_static_build.mjs tests/test_gate.mjs tests/test_brand_identity.mjs tests/test_solurius_sources.mjs",
+    "build": "node scripts/build_static.mjs"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.4.1"
+  },
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
+}

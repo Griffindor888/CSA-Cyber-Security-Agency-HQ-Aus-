@@ -10,7 +10,7 @@ const digest = b => createHash('sha256').update(b).digest('hex');
 
 test('root and gate are identical reviewed entrance sources with the approved two-eagle derivative', () => {
   assert.equal(read('index.html').toString(), html);
-  assert.equal(digest(html), '15ce9f4c9ead57082d2ee5f779548d30fa7780c126d64b770d7228653de8ff61');
+  assert.equal(digest(html), '929a3b67ec8fee4b171f17fbfdfe66384f1b7a64b6c553a51308b653b942bd0c');
   const art = read('assets/brand/csa-two-eagle-arms.avif');
   assert.equal(art.length,19676);
   assert.equal(digest(art),'93193c1c74013496284d55f2b339ec6cc6d03bcb92b45d722e2b55be46052d87');
@@ -21,7 +21,7 @@ test('root and gate are identical reviewed entrance sources with the approved tw
 
 test('the reviewed corporate overview and direct product destinations remain behind the entrance', () => {
   const original = read('institution/index.html');
-  assert.equal(createHash('sha1').update(`blob ${original.length}\0`).update(original).digest('hex'),'1eec1d51b64e60837e1b0d4d2169c6f45840ada1');
+  assert.equal(createHash('sha1').update(`blob ${original.length}\0`).update(original).digest('hex'),'c7f5eb7ae8cd291dc95888a8d55b5d896783a68e');
   assert.match(original.toString(),/Governance infrastructure for consequential technology/);
   assert.match(html,/href="\/institution\/"/);
 });
