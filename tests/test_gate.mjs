@@ -10,7 +10,7 @@ const digest = b => createHash('sha256').update(b).digest('hex');
 
 test('root and gate are identical reviewed entrance sources with the approved two-eagle derivative', () => {
   assert.equal(read('index.html').toString(), html);
-  assert.equal(digest(html), '15ce9f4c9ead57082d2ee5f779548d30fa7780c126d64b770d7228653de8ff61');
+  assert.equal(digest(html), '744051c2160cdf4835e5ca4ae3a201b18f2c28e5ea1dfd5d819be91f0a687541');
   const art = read('assets/brand/csa-two-eagle-arms.avif');
   assert.equal(art.length,19676);
   assert.equal(digest(art),'93193c1c74013496284d55f2b339ec6cc6d03bcb92b45d722e2b55be46052d87');
@@ -21,7 +21,7 @@ test('root and gate are identical reviewed entrance sources with the approved tw
 
 test('the reviewed corporate overview and direct product destinations remain behind the entrance', () => {
   const original = read('institution/index.html');
-  assert.equal(createHash('sha1').update(`blob ${original.length}\0`).update(original).digest('hex'),'1eec1d51b64e60837e1b0d4d2169c6f45840ada1');
+  assert.equal(createHash('sha1').update(`blob ${original.length}\0`).update(original).digest('hex'),'fc2d2571267f9aeb8f061e3a546672bdaebe4a50');
   assert.match(original.toString(),/Governance infrastructure for consequential technology/);
   assert.match(html,/href="\/institution\/"/);
 });
@@ -49,6 +49,7 @@ test('real opening controls, no-script destinations and two doors replace the re
   const scripts = [...html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].map(m=>m[0]);
   assert.ok(scripts.includes('<script defer src="/gate.js"></script>'), 'gate.js script present');
   assert.ok(scripts.some(s => s.includes('window.si')), 'Speed Insights initialization present');
+  assert.ok(scripts.includes('<script defer src="/_vercel/insights/script.js"></script>'), 'Web Analytics script present');
   assert.ok(scripts.includes('<script defer src="/_vercel/speed-insights/script.js"></script>'), 'Speed Insights script present');
   assert.doesNotMatch(html,/<style\b|\sstyle=|\sonclick=|John Doe|123 Cyber Drive/);
   const js=read('gate.js').toString();
