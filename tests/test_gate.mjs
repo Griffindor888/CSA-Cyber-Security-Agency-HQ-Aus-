@@ -49,6 +49,7 @@ test('real opening controls, no-script destinations and two doors replace the re
   const scripts = [...html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].map(m=>m[0]);
   assert.ok(scripts.includes('<script defer src="/gate.js"></script>'), 'gate.js script present');
   assert.ok(scripts.some(s => s.includes('window.si')), 'Speed Insights initialization present');
+  assert.equal(scripts.filter(s => s === '<script defer src="/_vercel/insights/script.js"></script>').length, 1, 'Web Analytics script present once');
   assert.ok(scripts.includes('<script defer src="/_vercel/speed-insights/script.js"></script>'), 'Speed Insights script present');
   assert.doesNotMatch(html,/<style\b|\sstyle=|\sonclick=|John Doe|123 Cyber Drive/);
   const js=read('gate.js').toString();
