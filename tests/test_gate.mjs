@@ -46,7 +46,7 @@ test('real opening controls, no-script destinations and two doors replace the re
   assert.match(html,/id="welcome" class="welcome" tabindex="-1"/);
   assert.match(html,/<noscript>/); assert.match(html,/Skip entrance/);
   assert.match(html,/fetchpriority="high"/);
-  const scripts = [...html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].map(m=>m[0]);
+  const scripts = [...html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/gi)].map(m=>m[0]);
   assert.ok(scripts.includes('<script defer src="/gate.js"></script>'), 'gate.js script present');
   assert.ok(scripts.some(s => s.includes('window.si')), 'Speed Insights initialization present');
   assert.equal(scripts.filter(s => s === '<script defer src="/_vercel/insights/script.js"></script>').length, 1, 'Web Analytics script present once');
