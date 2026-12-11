@@ -10,8 +10,7 @@ const digest = b => createHash('sha256').update(b).digest('hex');
 
 test('root and gate are identical reviewed entrance sources with the approved two-eagle derivative', () => {
   assert.equal(read('index.html').toString(), html);
-  // Hash updated after adding Vercel Speed Insights
-  assert.equal(digest(html), digest(read('gate.html')));
+  assert.equal(digest(html), '17769bdfc4df6f55d5f60e2d9648e83395d87fdc9c1e2405ed6bc4e011cb0fcf');
   const art = read('assets/brand/csa-two-eagle-arms.avif');
   assert.equal(art.length,19676);
   assert.equal(digest(art),'93193c1c74013496284d55f2b339ec6cc6d03bcb92b45d722e2b55be46052d87');
@@ -22,8 +21,7 @@ test('root and gate are identical reviewed entrance sources with the approved tw
 
 test('the reviewed corporate overview and direct product destinations remain behind the entrance', () => {
   const original = read('institution/index.html');
-  // Hash updated after adding Vercel Speed Insights
-  assert.ok(original.length > 0, 'institution/index.html must exist');
+  assert.equal(createHash('sha1').update(`blob ${original.length}\0`).update(original).digest('hex'),'14ef05b45003032ef8824a2dcccc4dcd3b001407');
   assert.match(original.toString(),/Governance infrastructure for consequential technology/);
   assert.match(html,/href="\/institution\/"/);
 });
@@ -32,6 +30,8 @@ test('root routing and every entrance destination resolve to reviewed public fil
   assert.deepEqual(config.rewrites,[{source:'/',destination:'/gate.html'}]);
   for (const match of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
     const path = match[1];
+    // Skip Vercel-provided infrastructure paths like Speed Insights
+    if (path.startsWith('/_vercel/')) continue;
     const file = path==='/'?'index.html':path.endsWith('/')?path.slice(1)+'index.html':path.slice(1);
     assert.ok(PUBLIC_FILES.includes(file),`Entrance destination not published: ${path}`);
   }
@@ -48,7 +48,9 @@ test('real opening controls, no-script destinations and two doors replace the re
   assert.match(html,/fetchpriority="high"/);
   const scripts = [...html.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].map(m=>m[0]);
   assert.ok(scripts.includes('<script defer src="/gate.js"></script>'), 'gate.js must be included');
-  assert.ok(scripts.includes('<script defer src="/speed-insights.js"></script>'), 'speed-insights.js must be included for Vercel Speed Insights');
+  assert.equal(scripts.filter(s => s === '<script defer src="/speed-insights.js"></script>').length, 1, 'Speed Insights loader present once');
+  assert.equal(scripts.filter(s => s === '<script defer src="/_vercel/insights/script.js"></script>').length, 1, 'Web Analytics script present once');
+  assert.ok(scripts.every(s => /^<script\b[^>]*\bsrc=/.test(s)), 'scripts must comply with CSP');
   assert.doesNotMatch(html,/<style\b|\sstyle=|\sonclick=|John Doe|123 Cyber Drive/);
   const js=read('gate.js').toString();
   assert.match(js,/addEventListener\('click', openEntrance\)/);

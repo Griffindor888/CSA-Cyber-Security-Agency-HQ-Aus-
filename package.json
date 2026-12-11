@@ -1,29 +1,18 @@
 {
-  "name": "primary",
+  "name": "csa-australia",
   "version": "1.0.0",
-  "description": "Canonical website: https://cs-agency.com.au",
-  "main": "app.js",
-  "directories": {
-    "doc": "docs",
-    "test": "tests"
+  "type": "module",
+  "private": true,
+  "description": "Cyber Security Agency Australia website",
+  "scripts": {
+    "test": "node --test tests/test_static_build.mjs tests/test_gate.mjs tests/test_brand_identity.mjs tests/test_solurius_sources.mjs",
+    "build": "node scripts/build_static.mjs"
   },
   "dependencies": {
-    "@vercel/speed-insights": "^2.1.1",
-    "playwright": "^1.55.0",
-    "playwright-core": "^1.55.0"
+    "@vercel/analytics": "^1.4.1",
+    "@vercel/speed-insights": "^2.1.1"
   },
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/Griffindor888/CSA-Cyber-Security-Agency-HQ-Aus-.git"
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/Griffindor888/CSA-Cyber-Security-Agency-HQ-Aus-/issues"
-  },
-  "homepage": "https://github.com/Griffindor888/CSA-Cyber-Security-Agency-HQ-Aus-#readme"
+  "devDependencies": {
+    "playwright": "^1.55.0"
+  }
 }

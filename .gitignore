@@ -1,13 +1,30 @@
 # Dependencies
 node_modules/
+.pnpm-debug.log*
 
 # Build output
 .static-output/
 
 # npm
 .npm
-npm-debug.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
 
 # OS files
 .DS_Store
 Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
