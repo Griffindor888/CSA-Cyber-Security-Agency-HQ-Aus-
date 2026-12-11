@@ -9,7 +9,8 @@
     "build": "node scripts/build_static.mjs"
   },
   "dependencies": {
-    "@vercel/analytics": "^1.4.1"
+    "@vercel/analytics": "^1.4.1",
+    "@vercel/speed-insights": "^2.1.1"
   },
   "devDependencies": {
     "playwright": "^1.55.0"

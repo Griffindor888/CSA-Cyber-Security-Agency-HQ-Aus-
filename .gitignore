@@ -5,6 +5,9 @@ node_modules/
 # Build output
 .static-output/
 
+# npm
+.npm
+
 # Environment variables
 .env
 .env.local
